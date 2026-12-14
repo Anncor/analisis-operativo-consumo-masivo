@@ -1,0 +1,11 @@
+# Archivos personales / CV (no subir datos personales como teléfono a un repositorio público)
+cv-adaptado/
+scripts/generar_cv_pdf.js
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.xlsx
+.ipynb_checkpoints/
+__pycache__/

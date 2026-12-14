@@ -15,7 +15,7 @@ proyecto-analisis-consumo-masivo/
 │   ├── operaciones_consumo_masivo.csv           # Dataset limpio (1,440 registros operativos)
 │   └── resumen_analisis.json                    # KPIs y agregaciones validadas
 ├── dashboard/
-│   └── index.html                               # Dashboard interactivo offline (diseño refinado con unslop)
+│   └── index.html                               # Dashboard interactivo offline (tema Midnight Ink + Teal & Amber)
 ├── excel/
 │   └── Dashboard_Consumo_Masivo.xlsx            # Libro Excel con fórmulas dinámicas + tabla para Power BI
 ├── notebooks/

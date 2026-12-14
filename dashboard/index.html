@@ -9,33 +9,35 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    /* Rampa neutral Graphite Light (unslop tokens) */
-    --bg-page: #fafafa;
-    --bg-card: #ffffff;
-    --bg-raised: #f4f4f5;
-    --hairline: rgba(23, 23, 23, 0.08);
-    --hairline-strong: rgba(23, 23, 23, 0.14);
+    /* Paleta Midnight Ink + Teal & Amber */
+    --bg-deep: #090d16;
+    --bg-page: #0d1320;
+    --bg-card: #131b2c;
+    --bg-raised: #1a2438;
+    --bg-hover: #212e47;
+    --hairline: rgba(226, 232, 240, 0.08);
+    --hairline-strong: rgba(226, 232, 240, 0.15);
 
     /* Tres roles de texto */
-    --text-primary: #171717;
-    --text-secondary: #525252;
-    --text-muted: #737373;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
-    /* Un solo acento de telemetría + semánticos moderados */
-    --accent: #1d4ed8;
-    --accent-soft: rgba(29, 78, 216, 0.10);
-    --positive: #16a34a;
-    --negative: #dc2626;
-    --warning: #b45309;
+    /* Acentos de telemetría (Teal principal + Amber para alertas/curva) */
+    --accent: #14b8a6;
+    --accent-bright: #2dd4bf;
+    --accent-dim: rgba(20, 184, 166, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --positive: #34d399;
+    --negative: #f87171;
+    --warning: #fbbf24;
 
     /* Grilla de 4px y radios anidados */
     --radius-sm: 6px;
     --radius-control: 8px;
     --radius-card: 12px;
     --radius-panel: 16px;
-
-    /* Sombra neutral sutil */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
 
     /* Curva y duraciones de movimiento */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -57,9 +59,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Barra superior silenciosa (64px) */
+  /* Barra superior */
   .topbar {
-    background-color: var(--bg-card);
+    background-color: var(--bg-deep);
     border-bottom: 1px solid var(--hairline);
     position: sticky;
     top: 0;
@@ -74,6 +76,29 @@
     align-items: center;
     gap: 16px;
     flex-wrap: wrap;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-control);
+    background-color: var(--accent-dim);
+    border: 1px solid rgba(20, 184, 166, 0.28);
+    display: grid;
+    place-items: center;
+    color: var(--accent-bright);
+    flex-shrink: 0;
+  }
+  .brand-mark svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    fill: none;
   }
   .title-block h1 {
     font-size: 20px;
@@ -108,25 +133,27 @@
     border: 1px solid var(--hairline-strong);
     background-color: var(--bg-raised);
     color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .btn:hover {
-    background-color: #e4e4e7;
-    border-color: rgba(23, 23, 23, 0.20);
+    background-color: var(--bg-hover);
+    border-color: rgba(226, 232, 240, 0.24);
   }
   .btn:active { transform: scale(0.98); }
   .btn:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-bright);
     outline-offset: 2px;
   }
   .btn-primary {
-    background-color: var(--text-primary);
-    border-color: var(--text-primary);
-    color: #ffffff;
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #042f2e;
+    font-weight: 600;
   }
   .btn-primary:hover {
-    background-color: #262626;
-    border-color: #262626;
+    background-color: var(--accent-bright);
+    border-color: var(--accent-bright);
   }
   .btn svg {
     width: 16px;
@@ -137,7 +164,7 @@
     flex-shrink: 0;
   }
 
-  /* Contenedor principal (proporciones reales de app hasta 1440px) */
+  /* Contenedor principal */
   .main {
     max-width: 1440px;
     margin: 0 auto;
@@ -159,7 +186,6 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
   }
   .filter-field label {
     display: block;
@@ -184,14 +210,15 @@
     transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
   }
   .filter-field select:hover {
-    background-color: #ededef;
+    background-color: var(--bg-hover);
+    border-color: rgba(45, 212, 191, 0.35);
   }
   .filter-field select:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-bright);
     outline-offset: 2px;
   }
 
-  /* Tarjetas KPI: solo número, etiqueta y referencia */
+  /* Tarjetas KPI */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -203,11 +230,19 @@
     border: 1px solid var(--hairline);
     border-radius: var(--radius-card);
     padding: 20px;
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-height: 124px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .kpi-card:hover {
+    border-color: var(--hairline-strong);
+  }
+  .kpi-card.featured {
+    border-color: rgba(20, 184, 166, 0.32);
+    background-color: #132231;
   }
   .kpi-label {
     font-size: 13px;
@@ -225,7 +260,7 @@
     margin: 12px 0 8px;
   }
   .kpi-value.accent {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
   .kpi-meta {
     display: flex;
@@ -233,12 +268,12 @@
     gap: 8px;
     font-size: 12px;
     line-height: 16px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Detalle firma: punto de estado de telemetría (6px) */
+  /* Punto de estado */
   .status-dot {
     width: 6px;
     height: 6px;
@@ -270,7 +305,7 @@
     border: 1px solid var(--hairline);
     border-radius: var(--radius-panel);
     padding: 24px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
   .panel-header {
     display: flex;
@@ -290,12 +325,12 @@
     font-variant-numeric: tabular-nums;
     font-size: 12px;
     line-height: 16px;
-    color: var(--text-muted);
+    color: var(--accent-bright);
   }
   .panel-sub {
     font-size: 13px;
     line-height: 20px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     margin-bottom: 20px;
   }
 
@@ -315,10 +350,10 @@
     align-items: center;
     gap: 8px;
   }
-  .swatch-bar { width: 12px; height: 8px; border-radius: 2px; background-color: #d4d4d8; }
-  .swatch-bar-accent { width: 12px; height: 8px; border-radius: 2px; background-color: var(--accent); }
-  .swatch-line { width: 16px; height: 2px; background-color: var(--text-primary); }
-  .swatch-target { width: 16px; height: 0; border-top: 1.5px dashed var(--positive); }
+  .swatch-bar { width: 12px; height: 8px; border-radius: 2px; background-color: #14b8a6; opacity: 0.72; }
+  .swatch-bar-accent { width: 12px; height: 8px; border-radius: 2px; background-color: #f59e0b; }
+  .swatch-line { width: 16px; height: 2px; background-color: #f8fafc; }
+  .swatch-target { width: 16px; height: 0; border-top: 1.5px dashed #34d399; }
 
   .chart-wrap {
     position: relative;
@@ -327,8 +362,9 @@
   .chart-tooltip {
     position: absolute;
     pointer-events: none;
-    background-color: var(--text-primary);
-    color: #ffffff;
+    background-color: var(--bg-deep);
+    border: 1px solid var(--hairline-strong);
+    color: var(--text-primary);
     padding: 8px 12px;
     border-radius: var(--radius-control);
     font-size: 12px;
@@ -346,7 +382,7 @@
     transform: translateY(0);
   }
 
-  /* Lista jerárquica de categorías (barras delgadas en escala neutral) */
+  /* Lista jerárquica de categorías */
   .cat-list {
     display: flex;
     flex-direction: column;
@@ -379,7 +415,7 @@
     font-variant-numeric: tabular-nums;
     font-size: 12px;
     line-height: 16px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     margin-bottom: 8px;
   }
   .cat-bar-track {
@@ -392,13 +428,16 @@
   .cat-bar-fill {
     height: 100%;
     border-radius: 4px;
-    background-color: #a1a1aa;
+    background-color: #334155;
   }
   .cat-bar-fill.lead {
     background-color: var(--accent);
   }
+  .cat-bar-fill.warn-bar {
+    background-color: var(--amber);
+  }
 
-  /* Tablas limpias con estados claros */
+  /* Tablas */
   table {
     width: 100%;
     border-collapse: collapse;
@@ -411,7 +450,7 @@
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     border-bottom: 1px solid var(--hairline-strong);
   }
   td {
@@ -427,7 +466,7 @@
     background-color: var(--bg-raised);
   }
   tbody tr:focus-within {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-bright);
     outline-offset: -2px;
   }
   tbody tr:last-child td {
@@ -446,7 +485,6 @@
   }
   .val-alert { color: var(--negative); font-weight: 500; }
   .val-warn { color: var(--warning); font-weight: 500; }
-  .val-ok { color: var(--positive); }
 
   /* Bloque de hallazgos ejecutivos */
   .insights-panel {
@@ -454,7 +492,7 @@
     border: 1px solid var(--hairline);
     border-radius: var(--radius-panel);
     padding: 24px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
   .insights-grid {
     display: grid;
@@ -496,11 +534,6 @@
     margin: 0 auto;
     padding: 20px 32px 32px;
     border-top: 1px solid var(--hairline);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
     font-size: 12px;
     line-height: 16px;
     color: var(--text-muted);
@@ -517,20 +550,38 @@
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .insights-grid { grid-template-columns: 1fr; }
   }
+
+  /* Modo limpio para impresión / Exportar PDF */
   @media print {
+    :root {
+      --bg-deep: #ffffff;
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-raised: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --hairline: rgba(15, 23, 42, 0.12);
+      --hairline-strong: rgba(15, 23, 42, 0.20);
+      --accent-bright: #0f766e;
+    }
     .topbar { position: static; }
     .actions, .filters-bar { display: none; }
-    body { background: #ffffff; }
-    .panel, .kpi-card, .insights-panel { box-shadow: none; break-inside: avoid; }
+    .panel, .kpi-card, .insights-panel { break-inside: avoid; box-shadow: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="title-block">
-      <h1>Dashboard Ejecutivo — Operaciones de Consumo Masivo (202x)</h1>
-      <p>Análisis de producción, rentabilidad, merma y nivel de servicio logístico (OTIF)</p>
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+      </div>
+      <div class="title-block">
+        <h1>Dashboard Ejecutivo — Operaciones de Consumo Masivo (202x)</h1>
+        <p>Análisis de producción, rentabilidad, merma y nivel de servicio logístico (OTIF)</p>
+      </div>
     </div>
     <div class="actions">
       <button class="btn" id="btnReset" type="button">
@@ -622,7 +673,6 @@
 
 <footer>
   <span>Proyecto de Portafolio | Datos simulados realistas de consumo masivo (1,440 registros) · Compatible con Excel, SQL, Python/Notebook y Power BI</span>
-  <span>Refinado con principios unslop (@heydamir, CC BY 4.0)</span>
 </footer>
 
 <script>
@@ -693,12 +743,6 @@ function groupBy(rows, key) {
 }
 
 function renderKPIs(s, count) {
-  const diffMargen = (s.marPct - 34.0);
-  const diffCumpl = (s.cumplPct - 98.0);
-  const diffMerma = (s.mermaPct - 2.5);
-  const diffOtif = (s.otif - 90.0);
-  const diffDisp = (s.disp - 90.0);
-
   const sign = (v, unit = 'pp') => (v >= 0 ? '+' : '') + v.toFixed(1) + ' ' + unit + ' vs meta';
 
   const cards = [
@@ -707,44 +751,44 @@ function renderKPIs(s, count) {
       val: fmtUSD(s.ing),
       meta: fmtInt(count) + ' registros',
       dot: 'ok',
-      accent: true
+      featured: true
     },
     {
       label: 'Margen bruto',
       val: fmtPct(s.marPct),
-      meta: sign(diffMargen),
+      meta: sign(s.marPct - 34.0),
       dot: s.marPct >= 34.0 ? 'ok' : 'warn'
     },
     {
       label: 'Cumplimiento de plan',
       val: fmtPct(s.cumplPct),
-      meta: sign(diffCumpl),
+      meta: sign(s.cumplPct - 98.0),
       dot: s.cumplPct >= 98.0 ? 'ok' : 'warn'
     },
     {
       label: 'Tasa de merma',
       val: fmtPct(s.mermaPct),
-      meta: sign(diffMerma),
+      meta: sign(s.mermaPct - 2.5),
       dot: s.mermaPct <= 2.5 ? 'ok' : (s.mermaPct <= 3.0 ? 'warn' : 'alert')
     },
     {
       label: 'OTIF promedio',
       val: fmtPct(s.otif),
-      meta: sign(diffOtif),
+      meta: sign(s.otif - 90.0),
       dot: s.otif >= 90.0 ? 'ok' : (s.otif >= 85.0 ? 'warn' : 'alert')
     },
     {
       label: 'Disponibilidad de línea',
       val: fmtPct(s.disp),
-      meta: sign(diffDisp),
+      meta: sign(s.disp - 90.0),
       dot: s.disp >= 90.0 ? 'ok' : (s.disp >= 86.0 ? 'warn' : 'alert')
     }
   ];
 
   document.getElementById('kpiGrid').innerHTML = cards.map(c => `
-    <article class="kpi-card">
+    <article class="kpi-card ${c.featured ? 'featured' : ''}">
       <div class="kpi-label">${c.label}</div>
-      <div class="kpi-value ${c.accent ? 'accent' : ''}">${c.val}</div>
+      <div class="kpi-value ${c.featured ? 'accent' : ''}">${c.val}</div>
       <div class="kpi-meta">
         <span class="status-dot ${c.dot}"></span>
         <span>${c.meta}</span>
@@ -758,7 +802,7 @@ function renderMonthlyChart(rows) {
   const items = monthsOrder.filter(m => grouped.has(m)).map(m => ({ mes: m.slice(0, 3), ...grouped.get(m) }));
   const container = document.getElementById('monthlyChart');
   if (!items.length) {
-    container.innerHTML = '<p style="color:#737373;padding:32px 0;">Sin datos para la combinación de filtros seleccionada</p>';
+    container.innerHTML = '<p style="color:#94a3b8;padding:32px 0;">Sin datos para la combinación de filtros seleccionada</p>';
     return;
   }
 
@@ -772,20 +816,18 @@ function renderMonthlyChart(rows) {
   const yIng = v => padT + chartH - (v / maxIng) * chartH;
   const yOtif = v => padT + chartH - ((Math.max(minOtif, Math.min(maxOtif, v)) - minOtif) / (maxOtif - minOtif)) * chartH;
 
-  // Líneas de grilla horizontal silenciosas
   const gridSteps = [0, 0.25, 0.5, 0.75, 1];
   const gridSvg = gridSteps.map(f => {
     const y = padT + chartH * (1 - f);
     const val = Math.round((maxIng * f) / 1000);
     return `
-      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(23,23,23,0.07)" stroke-width="1" />
-      <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#737373">$${val}k</text>`;
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(226,232,240,0.08)" stroke-width="1" />
+      <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">$${val}k</text>`;
   }).join('');
 
-  // Etiquetas eje derecho OTIF
   const otifTicks = [80, 85, 90, 95].map(v => {
     const y = yOtif(v);
-    return `<text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="11" fill="#737373">${v}%</text>`;
+    return `<text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">${v}%</text>`;
   }).join('');
 
   const bars = items.map((d, idx) => {
@@ -793,15 +835,15 @@ function renderMonthlyChart(rows) {
     const y = yIng(d.ing);
     const h = padT + chartH - y;
     const isHighlight = d.mermaPct > 2.8 || d.otif < 85.5;
-    const fill = isHighlight ? '#1d4ed8' : '#d4d4d8';
+    const fill = isHighlight ? '#f59e0b' : '#14b8a6';
+    const op = isHighlight ? '0.92' : '0.68';
     return `
       <g class="chart-col" data-idx="${idx}" style="cursor:pointer;">
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" />
-        <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525252">${d.mes}</text>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" opacity="${op}" />
+        <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#94a3b8">${d.mes}</text>
       </g>`;
   }).join('');
 
-  // Curva suave OTIF
   const pts = items.map((d, idx) => ({
     x: padL + idx * step + step / 2,
     y: yOtif(d.otif)
@@ -809,7 +851,7 @@ function renderMonthlyChart(rows) {
   const linePath = pts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
 
   const dots = pts.map((p, idx) => `
-    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#171717" stroke="#ffffff" stroke-width="1.5" data-idx="${idx}" class="chart-col" style="cursor:pointer;" />`).join('');
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#f8fafc" stroke="#0d1320" stroke-width="1.5" data-idx="${idx}" class="chart-col" style="cursor:pointer;" />`).join('');
 
   const metaY = yOtif(90).toFixed(1);
 
@@ -817,15 +859,15 @@ function renderMonthlyChart(rows) {
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Gráfico mensual de ingresos y OTIF">
       ${gridSvg}
       ${otifTicks}
-      <line x1="${padL}" y1="${metaY}" x2="${W - padR}" y2="${metaY}" stroke="#16a34a" stroke-dasharray="4 4" stroke-width="1.25" />
+      <line x1="${padL}" y1="${metaY}" x2="${W - padR}" y2="${metaY}" stroke="#34d399" stroke-dasharray="4 4" stroke-width="1.25" />
       ${bars}
-      <path d="${linePath}" fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="${linePath}" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
       ${dots}
     </svg>`;
 
   const tooltip = document.getElementById('chartTooltip');
   container.querySelectorAll('.chart-col').forEach(el => {
-    el.addEventListener('mouseenter', (e) => {
+    el.addEventListener('mouseenter', () => {
       const d = items[Number(el.getAttribute('data-idx'))];
       tooltip.innerHTML = `${d.key} · ${fmtUSD(d.ing)} · OTIF ${fmtPct(d.otif)} · Merma ${fmtPct(d.mermaPct)}`;
       tooltip.classList.add('visible');
@@ -847,6 +889,7 @@ function renderCategories(rows) {
   document.getElementById('categoryBars').innerHTML = cats.map((c, idx) => {
     const share = (c.ing / totalIng) * 100;
     const dot = c.mermaPct > 3.0 ? 'alert' : (c.mermaPct > 2.5 ? 'warn' : 'ok');
+    const barCls = idx === 0 ? 'lead' : (c.mermaPct > 3.0 ? 'warn-bar' : '');
     return `
       <div class="cat-row">
         <div class="cat-row-top">
@@ -857,7 +900,7 @@ function renderCategories(rows) {
           <span>${share.toFixed(1)}% participación · Margen ${fmtPct(c.marPct)}</span>
           <span style="display:inline-flex;align-items:center;gap:6px;"><span class="status-dot ${dot}"></span>Merma ${fmtPct(c.mermaPct)}</span>
         </div>
-        <div class="cat-bar-track"><div class="cat-bar-fill ${idx === 0 ? 'lead' : ''}" style="width:${share.toFixed(1)}%;"></div></div>
+        <div class="cat-bar-track"><div class="cat-bar-fill ${barCls}" style="width:${share.toFixed(1)}%;"></div></div>
       </div>`;
   }).join('');
 }
@@ -898,7 +941,7 @@ function renderIncidents(rows) {
   const inc = groupBy(rows.filter(r => r.Incidencia_Operativa !== 'Sin incidencia'), 'Incidencia_Operativa')
     .sort((a, b) => b.count - a.count);
   if (!inc.length) {
-    document.getElementById('incidentTable').innerHTML = '<p style="color:#16a34a;padding:16px 0;">Sin incidencias registradas en este segmento</p>';
+    document.getElementById('incidentTable').innerHTML = '<p style="color:#34d399;padding:16px 0;">Sin incidencias registradas en este segmento</p>';
     return;
   }
   document.getElementById('incidentTable').innerHTML = `

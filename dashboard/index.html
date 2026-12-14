@@ -9,40 +9,47 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    /* Paleta Midnight Ink + Teal & Amber */
-    --bg-deep: #090d16;
-    --bg-page: #0d1320;
-    --bg-card: #131b2c;
-    --bg-raised: #1a2438;
-    --bg-hover: #212e47;
-    --hairline: rgba(226, 232, 240, 0.08);
-    --hairline-strong: rgba(226, 232, 240, 0.15);
+    /* Superficies claras y luminosas */
+    --bg-page: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-raised: #f8fafc;
+    --bg-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
 
-    /* Tres roles de texto */
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
+    /* Roles de texto */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
     --text-muted: #64748b;
 
-    /* Acentos de telemetría (Teal principal + Amber para alertas/curva) */
-    --accent: #14b8a6;
-    --accent-bright: #2dd4bf;
-    --accent-dim: rgba(20, 184, 166, 0.14);
-    --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.16);
-    --positive: #34d399;
-    --negative: #f87171;
-    --warning: #fbbf24;
+    /* Paleta variada armónica */
+    --cobalt: #2563eb;
+    --cobalt-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --cyan: #0891b2;
+    --cyan-soft: #ecfeff;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --orange: #ea580c;
+    --coral: #e11d48;
+    --coral-soft: #fff1f2;
+    --violet: #7c3aed;
 
-    /* Grilla de 4px y radios anidados */
+    /* Radios y sombras suaves */
     --radius-sm: 6px;
     --radius-control: 8px;
     --radius-card: 12px;
     --radius-panel: 16px;
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
 
-    /* Curva y duraciones de movimiento */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --t-fast: 150ms;
-    --t-enter: 360ms;
+    --t-enter: 340ms;
 
     --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -59,13 +66,15 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Barra superior */
+  /* Barra superior clara con franja superior fina */
   .topbar {
-    background-color: var(--bg-deep);
-    border-bottom: 1px solid var(--hairline);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    border-top: 3px solid var(--cobalt);
     position: sticky;
     top: 0;
     z-index: 20;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
   .topbar-inner {
     max-width: 1440px;
@@ -83,19 +92,19 @@
     gap: 12px;
   }
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-control);
-    background-color: var(--accent-dim);
-    border: 1px solid rgba(20, 184, 166, 0.28);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--cobalt-soft);
+    border: 1px solid #bfdbfe;
     display: grid;
     place-items: center;
-    color: var(--accent-bright);
+    color: var(--cobalt);
     flex-shrink: 0;
   }
   .brand-mark svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     stroke: currentColor;
     stroke-width: 1.75;
     fill: none;
@@ -103,7 +112,7 @@
   .title-block h1 {
     font-size: 20px;
     line-height: 28px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-primary);
     letter-spacing: -0.01em;
   }
@@ -130,30 +139,28 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    border: 1px solid var(--hairline-strong);
-    background-color: var(--bg-raised);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-card);
     color: var(--text-primary);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .btn:hover {
     background-color: var(--bg-hover);
-    border-color: rgba(226, 232, 240, 0.24);
+    border-color: #94a3b8;
   }
   .btn:active { transform: scale(0.98); }
   .btn:focus-visible {
-    outline: 2px solid var(--accent-bright);
+    outline: 2px solid var(--cobalt);
     outline-offset: 2px;
   }
   .btn-primary {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: #042f2e;
-    font-weight: 600;
+    background-color: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #ffffff;
   }
   .btn-primary:hover {
-    background-color: var(--accent-bright);
-    border-color: var(--accent-bright);
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
   }
   .btn svg {
     width: 16px;
@@ -179,13 +186,14 @@
   /* Barra de filtros */
   .filters-bar {
     background-color: var(--bg-card);
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--border);
     border-radius: var(--radius-card);
     padding: 16px 20px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
   }
   .filter-field label {
     display: block;
@@ -200,25 +208,24 @@
     height: 36px;
     padding: 0 12px;
     border-radius: var(--radius-control);
-    border: 1px solid var(--hairline-strong);
+    border: 1px solid var(--border-strong);
     background-color: var(--bg-raised);
     color: var(--text-primary);
     font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 400;
     cursor: pointer;
     transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
   }
   .filter-field select:hover {
-    background-color: var(--bg-hover);
-    border-color: rgba(45, 212, 191, 0.35);
+    background-color: #ffffff;
+    border-color: var(--cobalt);
   }
   .filter-field select:focus-visible {
-    outline: 2px solid var(--accent-bright);
+    outline: 2px solid var(--cobalt);
     outline-offset: 2px;
   }
 
-  /* Tarjetas KPI */
+  /* Tarjetas KPI con paleta variada clara */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -227,45 +234,63 @@
   }
   .kpi-card {
     background-color: var(--bg-card);
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--kpi-accent, var(--cobalt));
     border-radius: var(--radius-card);
-    padding: 20px;
+    padding: 18px 20px 20px;
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 124px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    min-height: 132px;
+    transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .kpi-card:hover {
-    border-color: var(--hairline-strong);
+    border-color: var(--border-strong);
+    border-top-color: var(--kpi-accent, var(--cobalt));
   }
-  .kpi-card.featured {
-    border-color: rgba(20, 184, 166, 0.32);
-    background-color: #132231;
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
   }
   .kpi-label {
     font-size: 13px;
     line-height: 16px;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--text-secondary);
+  }
+  .kpi-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background-color: var(--kpi-soft, var(--cobalt-soft));
+    color: var(--kpi-accent, var(--cobalt));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .kpi-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    fill: none;
   }
   .kpi-value {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 26px;
+    font-size: 25px;
     line-height: 32px;
     font-weight: 500;
     color: var(--text-primary);
-    margin: 12px 0 8px;
-  }
-  .kpi-value.accent {
-    color: var(--accent-bright);
+    margin: 10px 0 8px;
   }
   .kpi-meta {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-size: 12px;
     line-height: 16px;
     color: var(--text-secondary);
@@ -273,18 +298,17 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Punto de estado */
   .status-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     display: inline-block;
     flex-shrink: 0;
     background-color: var(--text-muted);
   }
-  .status-dot.ok { background-color: var(--positive); }
-  .status-dot.warn { background-color: var(--warning); }
-  .status-dot.alert { background-color: var(--negative); }
+  .status-dot.ok { background-color: var(--emerald); }
+  .status-dot.warn { background-color: var(--amber); }
+  .status-dot.alert { background-color: var(--coral); }
 
   /* Sección de gráficos: jerarquía 2fr / 1fr */
   .primary-row {
@@ -302,10 +326,10 @@
 
   .panel {
     background-color: var(--bg-card);
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     padding: 24px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: var(--shadow-card);
   }
   .panel-header {
     display: flex;
@@ -317,7 +341,7 @@
   .panel-title {
     font-size: 15px;
     line-height: 22px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-primary);
   }
   .panel-count {
@@ -325,12 +349,15 @@
     font-variant-numeric: tabular-nums;
     font-size: 12px;
     line-height: 16px;
-    color: var(--accent-bright);
+    color: var(--cobalt);
+    background-color: var(--cobalt-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
   }
   .panel-sub {
     font-size: 13px;
     line-height: 20px;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     margin-bottom: 20px;
   }
 
@@ -350,10 +377,10 @@
     align-items: center;
     gap: 8px;
   }
-  .swatch-bar { width: 12px; height: 8px; border-radius: 2px; background-color: #14b8a6; opacity: 0.72; }
-  .swatch-bar-accent { width: 12px; height: 8px; border-radius: 2px; background-color: #f59e0b; }
-  .swatch-line { width: 16px; height: 2px; background-color: #f8fafc; }
-  .swatch-target { width: 16px; height: 0; border-top: 1.5px dashed #34d399; }
+  .swatch-bar { width: 12px; height: 8px; border-radius: 2px; background-color: #3b82f6; }
+  .swatch-bar-accent { width: 12px; height: 8px; border-radius: 2px; background-color: #f97316; }
+  .swatch-line { width: 16px; height: 2px; background-color: #4f46e5; }
+  .swatch-target { width: 16px; height: 0; border-top: 1.5px dashed #059669; }
 
   .chart-wrap {
     position: relative;
@@ -362,9 +389,8 @@
   .chart-tooltip {
     position: absolute;
     pointer-events: none;
-    background-color: var(--bg-deep);
-    border: 1px solid var(--hairline-strong);
-    color: var(--text-primary);
+    background-color: #0f172a;
+    color: #ffffff;
     padding: 8px 12px;
     border-radius: var(--radius-control);
     font-size: 12px;
@@ -376,17 +402,18 @@
     transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
     z-index: 10;
     white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
   }
   .chart-tooltip.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Lista jerárquica de categorías */
+  /* Lista de categorías con colores variados por línea */
   .cat-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
   .cat-row-top {
     display: flex;
@@ -400,12 +427,23 @@
     line-height: 20px;
     font-weight: 500;
     color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
   }
   .cat-amount {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-size: 13px;
     line-height: 20px;
+    font-weight: 500;
     color: var(--text-primary);
   }
   .cat-meta {
@@ -415,29 +453,22 @@
     font-variant-numeric: tabular-nums;
     font-size: 12px;
     line-height: 16px;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     margin-bottom: 8px;
   }
   .cat-bar-track {
     width: 100%;
-    height: 6px;
+    height: 8px;
     border-radius: 4px;
-    background-color: var(--bg-raised);
+    background-color: #eef2f7;
     overflow: hidden;
   }
   .cat-bar-fill {
     height: 100%;
     border-radius: 4px;
-    background-color: #334155;
-  }
-  .cat-bar-fill.lead {
-    background-color: var(--accent);
-  }
-  .cat-bar-fill.warn-bar {
-    background-color: var(--amber);
   }
 
-  /* Tablas */
+  /* Tablas claras */
   table {
     width: 100%;
     border-collapse: collapse;
@@ -451,22 +482,25 @@
     line-height: 16px;
     font-weight: 500;
     color: var(--text-secondary);
-    border-bottom: 1px solid var(--hairline-strong);
+    background-color: var(--bg-raised);
+    border-bottom: 1px solid var(--border-strong);
   }
+  th:first-child { border-top-left-radius: var(--radius-control); }
+  th:last-child { border-top-right-radius: var(--radius-control); }
   td {
     height: 40px;
     padding: 8px 12px;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--border);
     color: var(--text-primary);
   }
   tbody tr {
     transition: background-color var(--t-fast) var(--ease);
   }
   tbody tr:hover {
-    background-color: var(--bg-raised);
+    background-color: #f8fafc;
   }
   tbody tr:focus-within {
-    outline: 2px solid var(--accent-bright);
+    outline: 2px solid var(--cobalt);
     outline-offset: -2px;
   }
   tbody tr:last-child td {
@@ -477,22 +511,27 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-  .cell-status {
+  .tag {
     display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
   }
-  .val-alert { color: var(--negative); font-weight: 500; }
-  .val-warn { color: var(--warning); font-weight: 500; }
+  .tag.ok { background-color: var(--emerald-soft); color: #047857; }
+  .tag.warn { background-color: var(--amber-soft); color: #b45309; }
+  .tag.alert { background-color: var(--coral-soft); color: #be123c; }
 
-  /* Bloque de hallazgos ejecutivos */
+  /* Bloque de hallazgos ejecutivos con acentos diferenciados */
   .insights-panel {
     background-color: var(--bg-card);
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     padding: 24px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: var(--shadow-card);
   }
   .insights-grid {
     display: grid;
@@ -501,8 +540,9 @@
     margin-top: 16px;
   }
   .insight-item {
-    background-color: var(--bg-raised);
-    border: 1px solid var(--hairline);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--item-accent, var(--cobalt));
+    background-color: var(--item-bg, var(--bg-raised));
     border-radius: var(--radius-card);
     padding: 16px;
   }
@@ -512,9 +552,9 @@
     gap: 8px;
     font-size: 13px;
     line-height: 20px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .insight-body {
     font-size: 13px;
@@ -522,7 +562,7 @@
     color: var(--text-secondary);
   }
   .insight-body strong {
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -533,13 +573,12 @@
     max-width: 1440px;
     margin: 0 auto;
     padding: 20px 32px 32px;
-    border-top: 1px solid var(--hairline);
+    border-top: 1px solid var(--border);
     font-size: 12px;
     line-height: 16px;
     color: var(--text-muted);
   }
 
-  /* Responsivo */
   @media (max-width: 1200px) {
     .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .primary-row, .secondary-row { grid-template-columns: 1fr; }
@@ -550,23 +589,10 @@
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .insights-grid { grid-template-columns: 1fr; }
   }
-
-  /* Modo limpio para impresión / Exportar PDF */
   @media print {
-    :root {
-      --bg-deep: #ffffff;
-      --bg-page: #ffffff;
-      --bg-card: #ffffff;
-      --bg-raised: #f8fafc;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --hairline: rgba(15, 23, 42, 0.12);
-      --hairline-strong: rgba(15, 23, 42, 0.20);
-      --accent-bright: #0f766e;
-    }
-    .topbar { position: static; }
+    .topbar { position: static; box-shadow: none; }
     .actions, .filters-bar { display: none; }
+    body { background: #ffffff; }
     .panel, .kpi-card, .insights-panel { break-inside: avoid; box-shadow: none; }
   }
 </style>
@@ -751,44 +777,64 @@ function renderKPIs(s, count) {
       val: fmtUSD(s.ing),
       meta: fmtInt(count) + ' registros',
       dot: 'ok',
-      featured: true
+      accent: '#2563eb',
+      soft: '#eff6ff',
+      icon: '<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
     },
     {
       label: 'Margen bruto',
       val: fmtPct(s.marPct),
       meta: sign(s.marPct - 34.0),
-      dot: s.marPct >= 34.0 ? 'ok' : 'warn'
+      dot: s.marPct >= 34.0 ? 'ok' : 'warn',
+      accent: '#059669',
+      soft: '#ecfdf5',
+      icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'
     },
     {
-      label: 'Cumplimiento de plan',
+      label: 'Cumplimiento plan',
       val: fmtPct(s.cumplPct),
       meta: sign(s.cumplPct - 98.0),
-      dot: s.cumplPct >= 98.0 ? 'ok' : 'warn'
+      dot: s.cumplPct >= 98.0 ? 'ok' : 'warn',
+      accent: '#4f46e5',
+      soft: '#eef2ff',
+      icon: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>'
     },
     {
       label: 'Tasa de merma',
       val: fmtPct(s.mermaPct),
       meta: sign(s.mermaPct - 2.5),
-      dot: s.mermaPct <= 2.5 ? 'ok' : (s.mermaPct <= 3.0 ? 'warn' : 'alert')
+      dot: s.mermaPct <= 2.5 ? 'ok' : (s.mermaPct <= 3.0 ? 'warn' : 'alert'),
+      accent: '#e11d48',
+      soft: '#fff1f2',
+      icon: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
     },
     {
       label: 'OTIF promedio',
       val: fmtPct(s.otif),
       meta: sign(s.otif - 90.0),
-      dot: s.otif >= 90.0 ? 'ok' : (s.otif >= 85.0 ? 'warn' : 'alert')
+      dot: s.otif >= 90.0 ? 'ok' : (s.otif >= 85.0 ? 'warn' : 'alert'),
+      accent: '#d97706',
+      soft: '#fffbeb',
+      icon: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>'
     },
     {
-      label: 'Disponibilidad de línea',
+      label: 'Disp. de línea',
       val: fmtPct(s.disp),
       meta: sign(s.disp - 90.0),
-      dot: s.disp >= 90.0 ? 'ok' : (s.disp >= 86.0 ? 'warn' : 'alert')
+      dot: s.disp >= 90.0 ? 'ok' : (s.disp >= 86.0 ? 'warn' : 'alert'),
+      accent: '#0891b2',
+      soft: '#ecfeff',
+      icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'
     }
   ];
 
   document.getElementById('kpiGrid').innerHTML = cards.map(c => `
-    <article class="kpi-card ${c.featured ? 'featured' : ''}">
-      <div class="kpi-label">${c.label}</div>
-      <div class="kpi-value ${c.featured ? 'accent' : ''}">${c.val}</div>
+    <article class="kpi-card" style="--kpi-accent:${c.accent};--kpi-soft:${c.soft};">
+      <div class="kpi-top">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${c.icon}</svg></div>
+      </div>
+      <div class="kpi-value">${c.val}</div>
       <div class="kpi-meta">
         <span class="status-dot ${c.dot}"></span>
         <span>${c.meta}</span>
@@ -802,7 +848,7 @@ function renderMonthlyChart(rows) {
   const items = monthsOrder.filter(m => grouped.has(m)).map(m => ({ mes: m.slice(0, 3), ...grouped.get(m) }));
   const container = document.getElementById('monthlyChart');
   if (!items.length) {
-    container.innerHTML = '<p style="color:#94a3b8;padding:32px 0;">Sin datos para la combinación de filtros seleccionada</p>';
+    container.innerHTML = '<p style="color:#64748b;padding:32px 0;">Sin datos para la combinación de filtros seleccionada</p>';
     return;
   }
 
@@ -821,7 +867,7 @@ function renderMonthlyChart(rows) {
     const y = padT + chartH * (1 - f);
     const val = Math.round((maxIng * f) / 1000);
     return `
-      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(226,232,240,0.08)" stroke-width="1" />
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
       <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748b">$${val}k</text>`;
   }).join('');
 
@@ -835,12 +881,12 @@ function renderMonthlyChart(rows) {
     const y = yIng(d.ing);
     const h = padT + chartH - y;
     const isHighlight = d.mermaPct > 2.8 || d.otif < 85.5;
-    const fill = isHighlight ? '#f59e0b' : '#14b8a6';
-    const op = isHighlight ? '0.92' : '0.68';
+    const fill = isHighlight ? '#f97316' : '#3b82f6';
+    const op = isHighlight ? '0.92' : '0.82';
     return `
       <g class="chart-col" data-idx="${idx}" style="cursor:pointer;">
         <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" opacity="${op}" />
-        <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#94a3b8">${d.mes}</text>
+        <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#475569">${d.mes}</text>
       </g>`;
   }).join('');
 
@@ -851,7 +897,7 @@ function renderMonthlyChart(rows) {
   const linePath = pts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
 
   const dots = pts.map((p, idx) => `
-    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#f8fafc" stroke="#0d1320" stroke-width="1.5" data-idx="${idx}" class="chart-col" style="cursor:pointer;" />`).join('');
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2" data-idx="${idx}" class="chart-col" style="cursor:pointer;" />`).join('');
 
   const metaY = yOtif(90).toFixed(1);
 
@@ -859,9 +905,9 @@ function renderMonthlyChart(rows) {
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Gráfico mensual de ingresos y OTIF">
       ${gridSvg}
       ${otifTicks}
-      <line x1="${padL}" y1="${metaY}" x2="${W - padR}" y2="${metaY}" stroke="#34d399" stroke-dasharray="4 4" stroke-width="1.25" />
+      <line x1="${padL}" y1="${metaY}" x2="${W - padR}" y2="${metaY}" stroke="#059669" stroke-dasharray="4 4" stroke-width="1.5" />
       ${bars}
-      <path d="${linePath}" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="${linePath}" fill="none" stroke="#4f46e5" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" />
       ${dots}
     </svg>`;
 
@@ -886,21 +932,22 @@ function renderMonthlyChart(rows) {
 function renderCategories(rows) {
   const cats = groupBy(rows, 'Categoria').sort((a, b) => b.ing - a.ing);
   const totalIng = cats.reduce((s, c) => s + c.ing, 0) || 1;
+  const catColors = ['#2563eb', '#0d9488', '#7c3aed', '#ea580c'];
   document.getElementById('categoryBars').innerHTML = cats.map((c, idx) => {
     const share = (c.ing / totalIng) * 100;
     const dot = c.mermaPct > 3.0 ? 'alert' : (c.mermaPct > 2.5 ? 'warn' : 'ok');
-    const barCls = idx === 0 ? 'lead' : (c.mermaPct > 3.0 ? 'warn-bar' : '');
+    const color = catColors[idx % catColors.length];
     return `
       <div class="cat-row">
         <div class="cat-row-top">
-          <span class="cat-name">${c.key}</span>
+          <span class="cat-name"><span class="cat-swatch" style="background-color:${color};"></span>${c.key}</span>
           <span class="cat-amount">${fmtUSD(c.ing)}</span>
         </div>
         <div class="cat-meta">
           <span>${share.toFixed(1)}% participación · Margen ${fmtPct(c.marPct)}</span>
           <span style="display:inline-flex;align-items:center;gap:6px;"><span class="status-dot ${dot}"></span>Merma ${fmtPct(c.mermaPct)}</span>
         </div>
-        <div class="cat-bar-track"><div class="cat-bar-fill ${barCls}" style="width:${share.toFixed(1)}%;"></div></div>
+        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${share.toFixed(1)}%;background-color:${color};"></div></div>
       </div>`;
   }).join('');
 }
@@ -921,14 +968,13 @@ function renderPlants(rows) {
       </thead>
       <tbody>
         ${plants.map(p => {
-          const mermaCls = p.mermaPct > 3.0 ? 'alert' : (p.mermaPct > 2.6 ? 'warn' : 'ok');
-          const txtCls = p.mermaPct > 3.0 ? 'val-alert' : (p.mermaPct > 2.6 ? 'val-warn' : '');
+          const cls = p.mermaPct > 3.0 ? 'alert' : (p.mermaPct > 2.6 ? 'warn' : 'ok');
           return `
             <tr tabindex="0">
-              <td>${p.key}</td>
+              <td><strong>${p.key}</strong></td>
               <td class="num">${fmtUSD(p.ing)}</td>
               <td class="num">${fmtPct(p.cumplPct)}</td>
-              <td class="num"><span class="cell-status ${txtCls}"><span class="status-dot ${mermaCls}"></span>${fmtPct(p.mermaPct)}</span></td>
+              <td class="num"><span class="tag ${cls}"><span class="status-dot ${cls}"></span>${fmtPct(p.mermaPct)}</span></td>
               <td class="num">${fmtPct(p.disp)}</td>
               <td class="num">${fmtPct(p.otif)}</td>
             </tr>`;
@@ -941,7 +987,7 @@ function renderIncidents(rows) {
   const inc = groupBy(rows.filter(r => r.Incidencia_Operativa !== 'Sin incidencia'), 'Incidencia_Operativa')
     .sort((a, b) => b.count - a.count);
   if (!inc.length) {
-    document.getElementById('incidentTable').innerHTML = '<p style="color:#34d399;padding:16px 0;">Sin incidencias registradas en este segmento</p>';
+    document.getElementById('incidentTable').innerHTML = '<p style="color:#059669;padding:16px 0;font-weight:500;">Sin incidencias registradas en este segmento</p>';
     return;
   }
   document.getElementById('incidentTable').innerHTML = `
@@ -956,13 +1002,12 @@ function renderIncidents(rows) {
       </thead>
       <tbody>
         ${inc.map(i => {
-          const dot = i.mermaPct > 4.0 ? 'alert' : 'warn';
-          const cls = i.mermaPct > 4.0 ? 'val-alert' : 'val-warn';
+          const cls = i.mermaPct > 4.0 ? 'alert' : 'warn';
           return `
             <tr tabindex="0">
               <td>${i.key}</td>
               <td class="num">${fmtInt(i.count)}</td>
-              <td class="num"><span class="cell-status ${cls}"><span class="status-dot ${dot}"></span>${fmtPct(i.mermaPct)}</span></td>
+              <td class="num"><span class="tag ${cls}"><span class="status-dot ${cls}"></span>${fmtPct(i.mermaPct)}</span></td>
               <td class="num">${fmtPct(i.otif)}</td>
             </tr>`;
         }).join('')}
@@ -986,17 +1031,17 @@ function renderInsights(rows, s) {
     <p class="panel-sub">Lectura automática de desviaciones prioritarias según los filtros seleccionados</p>
     <div class="insights-grid">
       ${worstPlant ? `
-        <div class="insight-item">
+        <div class="insight-item" style="--item-accent:#e11d48;--item-bg:#fff8f8;">
           <div class="insight-head"><span class="status-dot ${worstPlant.mermaPct > 3 ? 'alert' : 'warn'}"></span>Foco productivo prioritario</div>
           <p class="insight-body">${worstPlant.key} registra la mayor tasa de merma (<strong>${fmtPct(worstPlant.mermaPct)}</strong>) y disponibilidad de línea de <strong>${fmtPct(worstPlant.disp)}</strong>.</p>
         </div>` : ''}
       ${worstReg ? `
-        <div class="insight-item">
+        <div class="insight-item" style="--item-accent:#d97706;--item-bg:#fffdf5;">
           <div class="insight-head"><span class="status-dot ${worstReg.otif < 85 ? 'alert' : 'warn'}"></span>Brecha de servicio logístico</div>
           <p class="insight-body">${worstReg.key} presenta el menor OTIF (<strong>${fmtPct(worstReg.otif)}</strong>) con tiempo de entrega promedio de <strong>${worstReg.tiempo.toFixed(1)} h</strong>.</p>
         </div>` : ''}
       ${topCat ? `
-        <div class="insight-item">
+        <div class="insight-item" style="--item-accent:#059669;--item-bg:#f4fdf9;">
           <div class="insight-head"><span class="status-dot ok"></span>Palanca de rentabilidad</div>
           <p class="insight-body">${topCat.key} lidera el margen bruto con <strong>${fmtPct(topCat.marPct)}</strong>; reducir su merma actual (<strong>${fmtPct(topCat.mermaPct)}</strong>) mejora directamente el resultado neto.</p>
         </div>` : ''}
